@@ -33,9 +33,9 @@ while running:
                 running = False
 
     if player.y + playerSize < floor.y:
-        grounded = True
-    else:
         grounded = False
+    else:
+        grounded = True
 
     if not grounded and not jumping:
         player.y += 10
