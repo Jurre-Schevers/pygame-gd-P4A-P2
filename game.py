@@ -16,24 +16,33 @@ class cube:
 pygame.init()
 pygame.font.init()
 
-info = pygame.display.Info()
-screenWidth = info.current_w
-screenHeight = info.current_h
 screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 clock = pygame.time.Clock()
 font = pygame.font.SysFont('Arial', 30)
-running = True
 
-floor = cube(0, screenHeight - screenHeight/8, screenWidth, screenHeight/8, "black")
-player = cube(200, floor.y - playerSize, playerSize, playerSize, "green")
+floor = cube(0, 630, 1280, 90, "black")
+player = cube(200, 300, playerSize, playerSize, "green")
+
+running = True
+jumping = False
+grounded = False
 
 while running:
     for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
-    screen.fill("white")
+    if player.y + playerSize < floor.y:
+        grounded = True
+    else:
+        grounded = False
 
+    if not grounded and not jumping:
+        player.y += 10
+    else:
+        player.y = floor.y - playerSize
+
+    screen.fill("white")
     floor.draw(screen)
     player.draw(screen)
 
