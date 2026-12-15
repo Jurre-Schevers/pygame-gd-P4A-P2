@@ -16,7 +16,7 @@ class cube:
 pygame.init()
 pygame.font.init()
 
-screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 font = pygame.font.SysFont('Arial', 30)
 
