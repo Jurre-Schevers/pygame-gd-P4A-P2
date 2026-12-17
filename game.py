@@ -1,4 +1,5 @@
-import pygame
+import pygame,random
+from random import randint
 playerSize = 100
 
 
@@ -15,10 +16,12 @@ class cube:
 
 pygame.init()
 pygame.font.init()
+pygame.display.set_caption("Geometry Dash Clone")
 
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 font = pygame.font.SysFont('Arial', 30)
+
 
 floor = cube(0, 630, 1280, 90, "black")
 player = cube(200, 300, playerSize, playerSize, "green")
@@ -26,22 +29,30 @@ player = cube(200, 300, playerSize, playerSize, "green")
 running = True
 jumping = False
 grounded = False
+speed = 0
+gravity = 0.8
+# voor normale gravity moet hier jump_power = -15 staan en moet je jump_power = randint(-20,-5) weghalen ez
 
 while running:
     for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-
-    if player.y + playerSize < floor.y:
+    
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_SPACE] and grounded:
+        jump_power = randint(-20,-5)
+        speed = jump_power
         grounded = False
-    else:
-        grounded = True
 
-    if not grounded and not jumping:
-        player.y += 10
-    else:
+    speed += gravity
+    player.y += speed
+
+    if player.y + playerSize >= floor.y:
         player.y = floor.y - playerSize
-
+        grounded = True
+    else:
+        grounded = False
+    
     screen.fill("white")
     floor.draw(screen)
     player.draw(screen)
