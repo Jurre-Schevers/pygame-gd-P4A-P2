@@ -25,15 +25,15 @@ clock = pygame.time.Clock()
 font = pygame.font.SysFont('Arial', 30)
 
 
-floor = cube(0, 630, 1280, 90, "black")
-player = cube(200, 300, playerSize, playerSize, "green")
+floor = cube(0, 630, 1280, 90, (120, 0, 255))
+player = cube(200, 300, playerSize, playerSize,(255, 110, 20))
 
 running = True
 jumping = False
 grounded = False
 speed = 0
 gravity = 0.8
-# voor normale gravity moet hier jump_power = -15 staan en moet je jump_power = randint(-20,-5) weghalen ez
+# voor normale jump power moet hier jump_power = -15 staan en moet je jump_power = randint(-20,-5) weghalen ez
 
 while running:
     for event in pygame.event.get():
@@ -55,7 +55,7 @@ while running:
     else:
         grounded = False
     
-    screen.fill("white")
+    screen.fill((22, 0, 46))
     floor.draw(screen)
     player.draw(screen)
 
