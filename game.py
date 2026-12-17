@@ -17,6 +17,8 @@ class cube:
 pygame.init()
 pygame.font.init()
 pygame.display.set_caption("Geometry Dash Clone")
+music = pygame.mixer.music.load("KSI - Thick Of It (Lyrics) ft. Trippie Redd.mp3")
+pygame.mixer.music.play(-1)
 
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
